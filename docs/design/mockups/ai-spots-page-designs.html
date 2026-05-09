@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI SPOTs Page Designs</title>
+  <style>
+    :root {
+      --bg: #03070c;
+      --panel: #0b1118;
+      --panel-2: #111823;
+      --line: rgba(255,255,255,.1);
+      --line-2: rgba(255,255,255,.06);
+      --text: #f6f8fb;
+      --muted: #b8c0cc;
+      --weak: #697483;
+      --blue: #5d74ff;
+      --violet: #7c63ff;
+      --cyan: #75e3ff;
+      --green: #4ade80;
+      --warn: #fbbf24;
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+    body {
+      background:
+        radial-gradient(circle at 50% -20%, rgba(93,116,255,.18), transparent 38%),
+        radial-gradient(circle at 86% 8%, rgba(117,227,255,.08), transparent 30%),
+        linear-gradient(180deg, #03070c 0%, #050910 100%);
+    }
+
+    .single {
+      width: 390px;
+      height: 844px;
+      overflow: hidden;
+      background: #03070c;
+    }
+
+    .board {
+      width: 1720px;
+      min-height: 1280px;
+      padding: 64px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        radial-gradient(circle at 48% 0%, rgba(93,116,255,.15), transparent 34%),
+        #03070c;
+      background-size: 56px 56px, 56px 56px, auto, auto;
+    }
+
+    .board h1 { margin: 0 0 10px; font-size: 42px; letter-spacing: 0; }
+    .board .sub { margin: 0 0 42px; color: var(--muted); font-size: 18px; }
+    .screens { display: grid; grid-template-columns: repeat(3, 390px); gap: 52px; align-items: start; }
+    .screen-label { margin: 0 0 16px; color: #f6f8fb; font-size: 20px; font-weight: 700; }
+    .phone-shadow {
+      width: 390px;
+      height: 844px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.09);
+      background: #03070c;
+    }
+
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      overflow: hidden;
+      background: #03070c;
+      color: var(--text);
+    }
+
+    .top-brand {
+      position: absolute;
+      z-index: 20;
+      top: 22px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 8px; }
+    .logo-bars { display: flex; align-items: center; gap: 2px; height: 16px; color: var(--blue); }
+    .logo-bars span { width: 3px; border-radius: 999px; background: currentColor; display: block; }
+    .logo-bars span:nth-child(1) { height: 6px; opacity: .7; }
+    .logo-bars span:nth-child(2) { height: 12px; }
+    .logo-bars span:nth-child(3) { height: 16px; }
+    .logo-bars span:nth-child(4) { height: 10px; }
+    .logo-bars span:nth-child(5) { height: 6px; opacity: .7; }
+
+    .spark {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      position: relative;
+    }
+    .spark::before, .spark::after {
+      content: "";
+      position: absolute;
+      inset: 6px 10px;
+      border-left: 1.5px solid white;
+      border-right: 1.5px solid white;
+      opacity: .9;
+    }
+    .spark::after { transform: rotate(90deg); }
+
+    .tabbar {
+      position: absolute;
+      z-index: 30;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 82px;
+      padding: 12px 52px 22px;
+      display: flex;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(3,7,12,0), rgba(3,7,12,.82) 22%, rgba(3,7,12,.96));
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .tab {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      min-width: 56px;
+      color: var(--weak);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .tab.active { color: #fff; }
+    .tab-icon {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      font-size: 11px;
+    }
+    .tab.active .tab-icon {
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(5,10,17,.35) 0%, rgba(5,10,17,.04) 26%, rgba(5,10,17,.35) 58%, rgba(3,7,12,.98) 100%),
+        radial-gradient(circle at 54% 30%, rgba(255,168,105,.42), transparent 20%),
+        linear-gradient(180deg, #172536 0%, #445467 31%, #201b1b 51%, #060a10 100%);
+    }
+    .mountain {
+      position: absolute;
+      left: -64px;
+      right: -52px;
+      bottom: 246px;
+      height: 210px;
+      background:
+        linear-gradient(135deg, transparent 0 42%, #8c4f2c 42% 47%, #d2874b 48% 54%, transparent 55%),
+        linear-gradient(45deg, transparent 0 38%, #2b3340 39% 46%, #f59d58 47% 52%, transparent 53%),
+        linear-gradient(130deg, transparent 0 36%, #324151 37% 47%, #d4743d 48% 55%, transparent 56%),
+        linear-gradient(45deg, transparent 0 41%, #171c24 42% 52%, #704022 53% 58%, transparent 59%);
+      filter: saturate(1.05) contrast(1.02);
+      transform: skewY(-3deg);
+      opacity: .94;
+    }
+    .mountain::after {
+      content: "";
+      position: absolute;
+      inset: 82px 0 -70px;
+      background: linear-gradient(180deg, rgba(3,7,12,0), rgba(3,7,12,.95));
+    }
+
+    .today-content {
+      position: absolute;
+      z-index: 12;
+      left: 20px;
+      right: 20px;
+      bottom: 98px;
+    }
+    .today-title {
+      margin: 0 0 11px;
+      font-size: 31px;
+      line-height: 1.09;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .today-summary {
+      width: 260px;
+      margin: 0 0 34px;
+      color: #c3cad5;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .player-row {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .play-main {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #050910;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(255,255,255,.16);
+    }
+    .pause-main { background: rgba(255,255,255,.13); color: #fff; border: 1px solid rgba(255,255,255,.13); }
+    .wave { height: 24px; display: flex; align-items: center; gap: 2px; color: rgba(255,255,255,.8); overflow: hidden; }
+    .wave span { display: block; width: 2px; border-radius: 2px; background: currentColor; opacity: .55; }
+    .wave span:nth-child(3n) { height: 7px; }
+    .wave span:nth-child(3n+1) { height: 13px; }
+    .wave span:nth-child(3n+2) { height: 4px; }
+    .duration { color: #fff; font-size: 11px; font-weight: 700; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; }
+    .voices { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+    .avatars { display: flex; }
+    .avatar {
+      width: 20px;
+      height: 20px;
+      margin-left: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.55);
+      background: linear-gradient(135deg, #f7b284, #6d7dff);
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar:nth-child(2) { background: linear-gradient(135deg, #9ee7ff, #203b66); }
+    .avatar:nth-child(3) { background: linear-gradient(135deg, #ffe0a6, #a250ff); }
+    .save { width: 28px; height: 28px; display: grid; place-items: center; color: #fff; opacity: .9; font-size: 18px; }
+    .save.active { color: var(--blue); }
+    .pill-progress {
+      position: absolute;
+      left: 156px;
+      bottom: 76px;
+      width: 78px;
+      height: 2px;
+      background: rgba(255,255,255,.2);
+      border-radius: 999px;
+    }
+    .pill-progress::after { content: ""; display: block; width: 44%; height: 100%; border-radius: inherit; background: #fff; }
+
+    .archive-page {
+      position: absolute;
+      inset: 0;
+      padding: 78px 20px 102px;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(93,116,255,.12), transparent 36%),
+        linear-gradient(180deg, #050910, #03070c 46%);
+    }
+    .page-title { margin: 0 0 28px; font-size: 29px; font-weight: 800; letter-spacing: 0; }
+    .date-group { margin: 0 0 26px; }
+    .date-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .topic-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 64px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,.045);
+    }
+    .thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(5,10,17,.12), rgba(3,7,12,.82)),
+        linear-gradient(135deg, #51647b, #060a10 55%, #d47b45);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .thumb.alt { background: linear-gradient(135deg, #7b62ff, #17293c 48%, #f0c7a2); }
+    .thumb.cyan { background: linear-gradient(135deg, #71daf7, #0d2438 48%, #0a1018); }
+    .topic-title { margin: 0 0 4px; font-size: 12px; line-height: 1.15; font-weight: 800; }
+    .topic-sub { color: var(--weak); font-size: 10px; }
+    .mini-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .mini-play {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-size: 9px;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 42px;
+      padding: 0 13px;
+      margin: -6px 0 24px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.055);
+      color: var(--weak);
+      font-size: 12px;
+    }
+
+    .detail-scroll {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #03070c;
+    }
+    .detail-hero {
+      position: relative;
+      height: 382px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(3,7,12,.28), rgba(3,7,12,0) 36%, rgba(3,7,12,.96) 100%),
+        radial-gradient(circle at 65% 26%, rgba(255,173,108,.45), transparent 20%),
+        linear-gradient(180deg, #1b2938, #596a78 36%, #261c1d 58%, #050910 100%);
+    }
+    .detail-hero .mountain { bottom: 92px; }
+    .detail-top {
+      position: absolute;
+      z-index: 20;
+      top: 20px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(6,10,16,.45);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(18px);
+      color: #fff;
+      font-size: 18px;
+    }
+    .detail-title-box {
+      position: absolute;
+      z-index: 15;
+      left: 20px;
+      right: 20px;
+      bottom: 28px;
+    }
+    .detail-title-box h1 {
+      margin: 0 0 12px;
+      font-size: 27px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .detail-body {
+      padding: 22px 20px 96px;
+    }
+    .section-title { margin: 0 0 11px; font-size: 15px; font-weight: 800; }
+    .copy {
+      margin: 0 0 24px;
+      color: #cbd2dc;
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    .inline-player {
+      margin: 0 0 24px;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 16px 50px rgba(0,0,0,.28);
+    }
+    .inline-player-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 10px; }
+    .inline-player-main { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; }
+    .small-play { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #050910; font-size: 10px; }
+    .links { display: grid; gap: 10px; }
+    .link-card {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .link-icon { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(93,116,255,.15); color: #fff; font-weight: 900; }
+    .link-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .link-sub { font-size: 11px; color: var(--weak); }
+
+    .sheet {
+      position: absolute;
+      z-index: 40;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      padding: 17px;
+      border-radius: 22px;
+      background: rgba(13,19,28,.92);
+      border: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(26px);
+      box-shadow: 0 20px 80px rgba(0,0,0,.52);
+    }
+    .sheet-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sheet-title strong { font-size: 14px; }
+
+    .screen-only { display: none; }
+    body[data-screen="today"] .screen-only.today,
+    body[data-screen="archive"] .screen-only.archive,
+    body[data-screen="detail"] .screen-only.detail,
+    body[data-screen="board"] .screen-only.board-wrap { display: block; }
+
+    .board-wrap { min-height: 100vh; }
+    .caption-card {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .caption-card div {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .caption-card strong { display: block; margin-bottom: 7px; color: #fff; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="screen-only today single">
+    <div class="phone">
+      <div class="cover"><div class="mountain"></div></div>
+      <div class="top-brand">
+        <div class="brand-left"><div class="logo-bars"><span></span><span></span><span></span><span></span><span></span></div><span>AI SPOTs</span></div>
+        <div class="spark"></div>
+      </div>
+      <main class="today-content">
+        <h1 class="today-title">AI Agents Are<br>Reshaping Work</h1>
+        <p class="today-summary">OpenAI launches new tools for building and deploying AI agents. Companies are accelerating adoption, and the future of work is evolving faster than ever.</p>
+        <div class="player-row">
+          <div class="play-main">▶</div>
+          <div class="wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="duration">04:32</div>
+        </div>
+        <div class="meta-row">
+          <div class="voices"><div class="avatars"><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div></div><span>Echo · Nova</span></div>
+          <div class="save">♡</div>
+        </div>
+      </main>
+      <div class="pill-progress"></div>
+      <nav class="tabbar"><div class="tab active"><div class="tab-icon">◆</div><span>Today</span></div><div class="tab"><div class="tab-icon">○</div><span>Archive</span></div></nav>
+    </div>
+  </div>
+
+  <div class="screen-only archive single">
+    <div class="phone">
+      <div class="archive-page">
+        <div class="top-brand">
+          <div class="brand-left"><div class="logo-bars"><span></span><span></span><span></span><span></span><span></span></div><span>AI SPOTs</span></div>
+          <div class="spark"></div>
+        </div>
+        <h1 class="page-title">Archive</h1>
+        <div class="search">⌕ 搜索标题、来源或关键词</div>
+        <section class="date-group">
+          <div class="date-head"><span>May 9, 2026 (3)</span><span>⌃</span></div>
+          <div class="topic-row"><div class="thumb"></div><div><p class="topic-title">AI Agents Are<br>Reshaping Work</p><div class="topic-sub">Echo · News</div></div><div class="mini-control"><span>04:32</span><div class="mini-play">▶</div></div></div>
+          <div class="topic-row"><div class="thumb alt"></div><div><p class="topic-title">Open Source Models<br>Go Mainstream</p><div class="topic-sub">Chino · Brief</div></div><div class="mini-control"><span>01:11</span><div class="mini-play">▶</div></div></div>
+          <div class="topic-row"><div class="thumb cyan"></div><div><p class="topic-title">AI in Healthcare<br>Breaks New Ground</p><div class="topic-sub">Nova · Analysis</div></div><div class="mini-control"><span>00:58</span><div class="mini-play">▶</div></div></div>
+        </section>
+        <section class="date-group">
+          <div class="date-head"><span>May 8, 2026 (2)</span><span>⌄</span></div>
+          <div class="topic-row"><div class="thumb alt"></div><div><p class="topic-title">GPT-5 Rumors<br>Heat Up</p><div class="topic-sub">Mira · Watch</div></div><div class="mini-control"><span>02:22</span><div class="mini-play">▶</div></div></div>
+          <div class="topic-row"><div class="thumb"></div><div><p class="topic-title">Nvidia's Next Move<br>After Blackwell</p><div class="topic-sub">Echo · Market</div></div><div class="mini-control"><span>03:30</span><div class="mini-play">▶</div></div></div>
+        </section>
+        <section class="date-group">
+          <div class="date-head"><span>May 7, 2026 (1)</span><span>⌄</span></div>
+        </section>
+      </div>
+      <nav class="tabbar"><div class="tab"><div class="tab-icon">◆</div><span>Today</span></div><div class="tab active"><div class="tab-icon">○</div><span>Archive</span></div></nav>
+    </div>
+  </div>
+
+  <div class="screen-only detail single">
+    <div class="phone">
+      <div class="detail-scroll">
+        <section class="detail-hero">
+          <div class="mountain"></div>
+          <div class="detail-top"><div class="circle-btn">‹</div><div style="display:flex;gap:8px"><div class="circle-btn">↗</div><div class="circle-btn">⋯</div></div></div>
+          <div class="detail-title-box">
+            <h1>AI Agents Are<br>Reshaping Work</h1>
+            <div class="detail-meta"><div class="avatars"><div class="avatar"></div><div class="avatar"></div></div><span>Echo · Today · May 9, 2026 · 04:32</span></div>
+          </div>
+        </section>
+        <main class="detail-body">
+          <div class="inline-player">
+            <div class="inline-player-head"><span>播放音频</span><span>01:17 / 04:32</span></div>
+            <div class="inline-player-main"><div class="small-play">Ⅱ</div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span style="font-size:11px;color:var(--muted)">1.0x</span></div>
+          </div>
+          <h2 class="section-title">内容精要</h2>
+          <p class="copy">OpenAI launched new tools for building and deploying AI agents. Enterprises are accelerating adoption, while developers now have a clearer path from prototype to production.</p>
+          <h2 class="section-title">播报原文</h2>
+          <p class="copy">Today announced a suite of new tools designed to help developers build, deploy, and scale AI agents across real workflows. The shift points to a more automated software stack.</p>
+          <h2 class="section-title">外部链接</h2>
+          <div class="links">
+            <div class="link-card"><div class="link-icon">▶</div><div><div class="link-title">YouTube</div><div class="link-sub">在 YouTube 中打开</div></div><div>›</div></div>
+            <div class="link-card"><div class="link-icon">X</div><div><div class="link-title">X / Twitter</div><div class="link-sub">在 X 应用中打开</div></div><div>›</div></div>
+          </div>
+        </main>
+      </div>
+      <div class="sheet">
+        <div class="sheet-title"><strong>播放音频</strong><span style="color:var(--weak)">×</span></div>
+        <div class="inline-player-main"><div class="small-play">Ⅱ</div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span style="font-size:11px;color:var(--muted)">04:32</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-only board-wrap">
+    <div class="board">
+      <h1>AI SPOTs · Core Page Mockups</h1>
+      <p class="sub">高清页面确认稿：Today 沉浸卡片、Archive 历史浏览、Detail 深度阅读与音频浮层。</p>
+      <div class="screens">
+        <div><p class="screen-label">01 Today</p><div class="phone-shadow"><div id="today-clone"></div></div></div>
+        <div><p class="screen-label">02 Archive</p><div class="phone-shadow"><div id="archive-clone"></div></div></div>
+        <div><p class="screen-label">03 Detail</p><div class="phone-shadow"><div id="detail-clone"></div></div></div>
+      </div>
+      <div class="caption-card">
+        <div><strong>视觉</strong>黑色极简、低噪科技感，封面图承载情绪，控件保持轻量。</div>
+        <div><strong>交互</strong>Today 上下滑切换，Archive 滚动浏览，Detail 深度阅读。</div>
+        <div><strong>音频</strong>播放状态贯穿卡片、列表、详情和锁屏。</div>
+        <div><strong>MVP</strong>先确认三大页面，再扩展加载、空、错误、TTS 等细节状态。</div>
+      </div>
+    </div>
+  </div>
+
+  <template id="today-template">
+    <div class="phone">
+      <div class="cover"><div class="mountain"></div></div>
+      <div class="top-brand"><div class="brand-left"><div class="logo-bars"><span></span><span></span><span></span><span></span><span></span></div><span>AI SPOTs</span></div><div class="spark"></div></div>
+      <main class="today-content"><h1 class="today-title">AI Agents Are<br>Reshaping Work</h1><p class="today-summary">OpenAI launches new tools for building and deploying AI agents. Companies are accelerating adoption, and the future of work is evolving faster than ever.</p><div class="player-row"><div class="play-main">▶</div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="duration">04:32</div></div><div class="meta-row"><div class="voices"><div class="avatars"><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div></div><span>Echo · Nova</span></div><div class="save">♡</div></div></main>
+      <div class="pill-progress"></div><nav class="tabbar"><div class="tab active"><div class="tab-icon">◆</div><span>Today</span></div><div class="tab"><div class="tab-icon">○</div><span>Archive</span></div></nav>
+    </div>
+  </template>
+
+  <template id="archive-template">
+    <div class="phone">
+      <div class="archive-page"><div class="top-brand"><div class="brand-left"><div class="logo-bars"><span></span><span></span><span></span><span></span><span></span></div><span>AI SPOTs</span></div><div class="spark"></div></div><h1 class="page-title">Archive</h1><div class="search">⌕ 搜索标题、来源或关键词</div><section class="date-group"><div class="date-head"><span>May 9, 2026 (3)</span><span>⌃</span></div><div class="topic-row"><div class="thumb"></div><div><p class="topic-title">AI Agents Are<br>Reshaping Work</p><div class="topic-sub">Echo · News</div></div><div class="mini-control"><span>04:32</span><div class="mini-play">▶</div></div></div><div class="topic-row"><div class="thumb alt"></div><div><p class="topic-title">Open Source Models<br>Go Mainstream</p><div class="topic-sub">Chino · Brief</div></div><div class="mini-control"><span>01:11</span><div class="mini-play">▶</div></div></div><div class="topic-row"><div class="thumb cyan"></div><div><p class="topic-title">AI in Healthcare<br>Breaks New Ground</p><div class="topic-sub">Nova · Analysis</div></div><div class="mini-control"><span>00:58</span><div class="mini-play">▶</div></div></div></section><section class="date-group"><div class="date-head"><span>May 8, 2026 (2)</span><span>⌄</span></div><div class="topic-row"><div class="thumb alt"></div><div><p class="topic-title">GPT-5 Rumors<br>Heat Up</p><div class="topic-sub">Mira · Watch</div></div><div class="mini-control"><span>02:22</span><div class="mini-play">▶</div></div></div><div class="topic-row"><div class="thumb"></div><div><p class="topic-title">Nvidia's Next Move<br>After Blackwell</p><div class="topic-sub">Echo · Market</div></div><div class="mini-control"><span>03:30</span><div class="mini-play">▶</div></div></div></section></div><nav class="tabbar"><div class="tab"><div class="tab-icon">◆</div><span>Today</span></div><div class="tab active"><div class="tab-icon">○</div><span>Archive</span></div></nav>
+    </div>
+  </template>
+
+  <template id="detail-template">
+    <div class="phone">
+      <div class="detail-scroll"><section class="detail-hero"><div class="mountain"></div><div class="detail-top"><div class="circle-btn">‹</div><div style="display:flex;gap:8px"><div class="circle-btn">↗</div><div class="circle-btn">⋯</div></div></div><div class="detail-title-box"><h1>AI Agents Are<br>Reshaping Work</h1><div class="detail-meta"><div class="avatars"><div class="avatar"></div><div class="avatar"></div></div><span>Echo · Today · May 9, 2026 · 04:32</span></div></div></section><main class="detail-body"><div class="inline-player"><div class="inline-player-head"><span>播放音频</span><span>01:17 / 04:32</span></div><div class="inline-player-main"><div class="small-play">Ⅱ</div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span style="font-size:11px;color:var(--muted)">1.0x</span></div></div><h2 class="section-title">内容精要</h2><p class="copy">OpenAI launched new tools for building and deploying AI agents. Enterprises are accelerating adoption, while developers now have a clearer path from prototype to production.</p><h2 class="section-title">播报原文</h2><p class="copy">Today announced a suite of new tools designed to help developers build, deploy, and scale AI agents across real workflows.</p><h2 class="section-title">外部链接</h2><div class="links"><div class="link-card"><div class="link-icon">▶</div><div><div class="link-title">YouTube</div><div class="link-sub">在 YouTube 中打开</div></div><div>›</div></div><div class="link-card"><div class="link-icon">X</div><div><div class="link-title">X / Twitter</div><div class="link-sub">在 X 应用中打开</div></div><div>›</div></div></div></main></div><div class="sheet"><div class="sheet-title"><strong>播放音频</strong><span style="color:var(--weak)">×</span></div><div class="inline-player-main"><div class="small-play">Ⅱ</div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span style="font-size:11px;color:var(--muted)">04:32</span></div></div>
+    </div>
+  </template>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const screen = params.get("screen") || "board";
+    document.body.dataset.screen = screen;
+    if (screen === "board") {
+      document.getElementById("today-clone").append(document.getElementById("today-template").content.cloneNode(true));
+      document.getElementById("archive-clone").append(document.getElementById("archive-template").content.cloneNode(true));
+      document.getElementById("detail-clone").append(document.getElementById("detail-template").content.cloneNode(true));
+    }
+  </script>
+</body>
+</html>
