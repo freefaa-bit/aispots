@@ -1,0 +1,9 @@
+{
+  "name": "AI SPOTs",
+  "short_name": "AI SPOTs",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#03070c",
+  "theme_color": "#03070c",
+  "icons": []
+}

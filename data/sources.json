@@ -1,0 +1,42 @@
+[
+  {
+    "id": "agent-workflow",
+    "source": "OpenAI Blog",
+    "url": "https://openai.com/blog/",
+    "title": "AI agents move from demos into real workflows",
+    "summary": "Developer platforms are adding agent building blocks, evaluation, tracing, and deployment controls. Enterprises are testing these systems in customer support, research, and software operations.",
+    "category": "agents"
+  },
+  {
+    "id": "open-models",
+    "source": "GitHub Trending",
+    "url": "https://github.com/trending",
+    "title": "Open source models gain enterprise adoption",
+    "summary": "Open model releases continue to improve deployment flexibility, inference cost, and customization. Teams are adopting hybrid strategies across closed and open models.",
+    "category": "open-source"
+  },
+  {
+    "id": "healthcare-ai",
+    "source": "arXiv",
+    "url": "https://arxiv.org/",
+    "title": "Clinical AI workflows emphasize human review",
+    "summary": "New healthcare AI papers focus on multimodal inputs, traceable summaries, imaging assistance, and doctor-in-the-loop validation for high-risk decisions.",
+    "category": "research"
+  },
+  {
+    "id": "china-ai-tools",
+    "source": "Bilibili / 国内 AI Blog",
+    "url": "https://www.bilibili.com/",
+    "title": "Chinese AI tools iterate around video and office workflows",
+    "summary": "Domestic AI apps keep shipping features for video production, office automation, and local knowledge bases. Localization and platform integration are becoming differentiators.",
+    "category": "china"
+  },
+  {
+    "id": "compute-market",
+    "source": "Market Brief",
+    "url": "https://www.nvidia.com/",
+    "title": "Compute supply shapes AI product timelines",
+    "summary": "Chip availability, cloud capacity, networking, and cluster efficiency remain key constraints for model labs and AI application companies.",
+    "category": "business"
+  }
+]

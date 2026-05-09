@@ -2,3 +2,9 @@
 node_modules/
 .env
 .env.*
+!.env.example
+.next/
+out/
+public/audio/*.wav
+public/audio/*.mp3
+data/feed.json
